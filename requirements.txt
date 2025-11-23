@@ -1,0 +1,4 @@
+zenml
+pandas
+requests
+thefuzz
