@@ -1,0 +1,54 @@
+# ---- Python ----
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.my-env/
+__pycache__/
+Data/
+*.csv
+.env
+
+
+# Virtual environment
+venv/
+.my-env/
+env/
+.venv/
+
+# Jupyter / notebooks
+.ipynb_checkpoints/
+
+# ---- Project Data ----
+Data/
+.zen/
+*.csv
+*.xlsx
+*.json
+
+# Generated KPI Files
+ksa_kpi_data_*.csv
+
+# ---- OS / Editor ----
+.DS_Store
+Thumbs.db
+
+# VSCode settings
+.vscode/
+*.code-workspace
+
+# Environment & secrets
+.env
+*.env
+credentials.json
+
+# Packaging
+build/
+dist/
+*.egg-info/
+
+# Logs
+*.log
+
+# Cache
+.cache/

@@ -2,3 +2,5 @@ zenml
 pandas
 requests
 thefuzz
+numpy
+
