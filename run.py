@@ -1,9 +1,12 @@
-from pipelines import ksa_realtime_pipeline
+from pipelines import ksa_granular_pipeline
 from typing import List, Union
+import sys
+
 
 def parse_years(year_input: Union[int, List[int], str, None]) -> List[int]:
     """
     Helper to convert user input into a list of integers.
+    
     Examples:
       2023 -> [2023]
       "2020-2022" -> [2020, 2021, 2022]
@@ -29,36 +32,83 @@ def parse_years(year_input: Union[int, List[int], str, None]) -> List[int]:
             
     return []
 
+
+def print_banner():
+    """Prints an attractive startup banner"""
+    banner = """
+╔════════════════════════════════════════════════════════════════════╗
+║                                                                    ║
+║          🇸🇦 KSA HYPER-GRANULAR DATA PIPELINE 🇸🇦                     ║
+║                                                                    ║
+║  Multi-Level Geographic Intelligence Extraction System             ║
+║  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━    ║
+║  🗺️  National → Provincial → City Level Analysis                  ║
+║  🔍 Deep Search: World Bank + KAPSARC + GASTAT                    ║
+║  🤖 Intelligent Geo-Detection & Frequency Analysis                ║
+║                                                                    ║
+╚════════════════════════════════════════════════════════════════════╝
+"""
+    print(banner)
+
+
 if __name__ == "__main__":
-    # --- USER INPUT ---
-    TARGET_REGION = "Kingdom of Saudi Arabia"
+    print_banner()
     
-    # 1. TARGET SPECIFIC SECTORS
-    # These keywords are chosen to hit specific World Bank/GASTAT indicators
+    # ═══════════════════════════════════════════════════════════════
+    # USER CONFIGURATION SECTION
+    # ═══════════════════════════════════════════════════════════════
+    
+    # 1. TARGET REGION
+    # Options: "Kingdom of Saudi Arabia", "Makkah", "Riyadh", "Eastern Province", etc.
+    
+    TARGET_REGION = "Makkah"
+
     TARGET_KPI_LIST = [
-        "Non-oil GDP",        # Targets "Non-oil activities"
-        "Oil GDP",            # Targets "Oil activities"
-        "Private Sector",     # Targets "Private sector share", "Credit to private sector"
-        "Government Expenditure", # To compare Public vs Private
-        "Diversification"     # Sometimes hits "Economic Diversification Index"
+        "Population",
+        "Age Distribution",
+        "Gender Ratio"
     ]
-
-    # 2. TIME RANGE (Vision 2030 Era)
-    # We capture data from slightly before Vision 2030 (2015) to present
-    YEAR_FILTER = "2015-2025"
-
-    # --- Execution Logic ---
-    years_processed = parse_years(YEAR_FILTER)
-    year_msg = f"Filtering for {len(years_processed)} specific years" if years_processed else "Fetching ALL years"
-
-    print(f"--- Starting Vision 2030 Analysis Pipeline ---")
-    print(f"📍 Region: {TARGET_REGION}")
-    print(f"📊 KPIs: {TARGET_KPI_LIST}")
-    print(f"📅 Years: {YEAR_FILTER} ({year_msg})")
     
-    # Run the pipeline
-    ksa_realtime_pipeline(
-        region=TARGET_REGION, 
-        kpi_list=TARGET_KPI_LIST,
-        target_years=years_processed
-    )
+    # 3. TIME RANGE FILTER
+    # Options:
+    #   - "2015-2025" (range)
+    #   - [2020, 2021, 2022] (specific years)
+    #   - 2023 (single year)
+    #   - None (all available years)
+    YEAR_FILTER = "2015-2020"
+    
+    # ═══════════════════════════════════════════════════════════════
+    # EXECUTION LOGIC (DO NOT MODIFY)
+    # ═══════════════════════════════════════════════════════════════
+    
+    years_processed = parse_years(YEAR_FILTER)
+    year_msg = f"Years {min(years_processed)}-{max(years_processed)}" if years_processed else "All Available Years"
+    
+    print(f"\n📋 PIPELINE CONFIGURATION")
+    print(f"{'─'*70}")
+    print(f"🎯 Target Region:  {TARGET_REGION}")
+    print(f"📊 KPI Keywords:   {', '.join(TARGET_KPI_LIST)}")
+    print(f"📅 Date Filter:    {year_msg}")
+    print(f"{'─'*70}\n")
+    
+    confirmation = input("🚀 Ready to launch pipeline? (y/n): ").strip().lower()
+    
+    if confirmation != 'y':
+        print("\n❌ Pipeline execution cancelled by user")
+        sys.exit(0)
+    
+    print("\n🚀 Launching pipeline...\n")
+    
+    try:
+        # Execute the ZenML pipeline
+        result = ksa_granular_pipeline(
+            region=TARGET_REGION, 
+            kpi_list=TARGET_KPI_LIST,
+            target_years=years_processed
+        )
+        
+        print("\n✅ Pipeline execution completed successfully!")
+        
+    except Exception as e:
+        print(f"\n❌ Pipeline execution failed: {e}")
+        sys.exit(1)

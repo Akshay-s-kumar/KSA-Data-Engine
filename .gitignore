@@ -8,6 +8,7 @@ __pycache__/
 Data/
 *.csv
 .env
+*.ipynb 
 
 
 # Virtual environment
